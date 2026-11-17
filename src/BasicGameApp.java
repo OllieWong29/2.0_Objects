@@ -26,6 +26,9 @@ public class BasicGameApp implements Runnable {
 
 	public int randomNumber;
 	public int randomNumber2;
+	public int randomNumber3;
+	public int randomNumber4;
+	public int randomNumber5;
 
    //Variable Definition Section
    //Declare the variables used in the program 
@@ -47,7 +50,7 @@ public class BasicGameApp implements Runnable {
    //These are things that are made up of more than one variable type
 	private Astronaut astro;
 	private Astronaut astro2;
-
+	private Astronaut astro3;
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -66,6 +69,10 @@ public class BasicGameApp implements Runnable {
       setUpGraphics();
 	  randomNumber = (int)(Math.random() * 100) +1;
 	  randomNumber2 = (int)(Math.random() * 100) +1;
+	  randomNumber3 = (int)(Math.random() * 100) +1;
+	  randomNumber4 = (int)(Math.random() * 100) +1;
+	  randomNumber5 = (int)(Math.random() * 100) +1;
+
 		//variable and objects
       //create (construct) the objects needed for the game and load up 
 		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
@@ -75,7 +82,11 @@ public class BasicGameApp implements Runnable {
 		astro.dy = randomNumber;
 		astro2.dx = randomNumber2;
 		astro2.dy = randomNumber2;
-
+		astro3 = new Astronaut(500,100);
+		astro3.dx = randomNumber3;
+		astro3.dy = randomNumber3;
+		astro3.xpos = randomNumber4;
+		astro.ypos = randomNumber5;
 	}// BasicGameApp()
 
    
@@ -98,11 +109,11 @@ public class BasicGameApp implements Runnable {
 	}
 
 
-	public void moveThings()
-	{
+	public void moveThings() {
       //calls the move( ) code in the objects
 		astro.move();
 		astro2.move();
+		astro3.move();
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
@@ -154,7 +165,7 @@ public class BasicGameApp implements Runnable {
       //draw the image of the astronaut
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
 		g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
-
+		g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
 		g.dispose();
 
 		bufferStrategy.show();
