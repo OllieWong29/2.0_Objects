@@ -45,7 +45,7 @@ public class BasicGameApp implements Runnable {
    
 	public BufferStrategy bufferStrategy;
 	public Image astroPic;
-
+	public Image backgroundPic;
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Astronaut astro;
@@ -67,15 +67,16 @@ public class BasicGameApp implements Runnable {
 	public BasicGameApp() {
       
       setUpGraphics();
-	  randomNumber = (int)(Math.random() * 100) +1;
-	  randomNumber2 = (int)(Math.random() * 100) +1;
-	  randomNumber3 = (int)(Math.random() * 100) +1;
-	  randomNumber4 = (int)(Math.random() * 100) +1;
-	  randomNumber5 = (int)(Math.random() * 100) +1;
+	  randomNumber = (int)(Math.random() * 30) +1;
+	  randomNumber2 = (int)(Math.random() * 30) +1;
+	  randomNumber3 = (int)(Math.random() * 30) +1;
+	  randomNumber4 = (int)(Math.random() * 30) +1;
+	  randomNumber5 = (int)(Math.random() * 30) +1;
 
 		//variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
+		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png");//load the picture
+		backgroundPic = Toolkit.getDefaultToolkit().getImage("losSantos.png");
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut(300,10);
 		astro.dx = randomNumber;
@@ -111,10 +112,19 @@ public class BasicGameApp implements Runnable {
 
 	public void moveThings() {
       //calls the move( ) code in the objects
+		crashing();
 		astro.move();
 		astro2.move();
-		astro3.move();
+
 	}
+
+	public void crashing(){
+		if(astro.hitbox.intersects(astro2.hitbox)){
+			System.out.println("crash");
+			astro.dx = -astro.dx;
+			astro2.dx = -astro2.dx;
+		}//end of if
+	}//end of crashing
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
@@ -162,6 +172,7 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
+		g.drawImage(backgroundPic, 0, 0, WIDTH, HEIGHT, null);
       //draw the image of the astronaut
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
 		g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
