@@ -119,11 +119,24 @@ public class BasicGameApp implements Runnable {
 	}
 
 	public void crashing(){
-		if(astro.hitbox.intersects(astro2.hitbox)){
+		if(astro.hitbox.intersects(astro2.hitbox) && astro.isCrashing ==false){
 			System.out.println("crash");
+			System.out.println(astro.isCrashing);
 			astro.dx = -astro.dx;
+			astro.dy = -astro.dy;
 			astro2.dx = -astro2.dx;
+			astro2.dy = -astro2.dy;
+			astro.height = astro.height + 100;
 		}//end of if
+
+		astro.isCrashing = true;
+		if(!astro.hitbox.intersects(astro2.hitbox)){
+
+			astro.isCrashing = false;
+
+
+		}//end of if
+
 	}//end of crashing
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
