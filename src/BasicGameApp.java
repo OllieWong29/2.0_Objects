@@ -93,7 +93,7 @@ public class BasicGameApp implements Runnable {
 		astro.ypos = randomNumber5;
 		asteroid1 = new Asteroid(300,10);
 		asteroid1.dx = randomNumber2;
-		asteroid1.dy = randomNumber2;
+		asteroid1.dy = randomNumber;
 	}// BasicGameApp()
 
    
@@ -122,6 +122,7 @@ public class BasicGameApp implements Runnable {
 		astro.move();
 		astro2.move();
 		asteroid1.move();
+
 
 	}
 

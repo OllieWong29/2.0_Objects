@@ -30,7 +30,7 @@ import java.awt.*;
             xpos = pXpos;
             ypos = pYpos;
             dx = 0;
-            dy = 5;
+            dy = 50;
             width = 200;
             height = 50;
             isAlive = true;
@@ -40,14 +40,35 @@ import java.awt.*;
 
         //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
         public void move() {
-
+            wrap();
             xpos = xpos + dx;
             ypos = ypos + dy;
 //        System.out.println(ypos);
             hitbox = new Rectangle(xpos, ypos, width, height);
-        }
+        }//end of move
 
-    }
+        //1 ='s changes the value of a variable
+        //2 ='s checks the value of a variable
+
+        public void wrap() {
+
+            if (ypos > 700) {
+                ypos = 0;
+            }
+
+            if (xpos > 1000) {
+                xpos = 0;
+            }
+            if (ypos < 0) {
+                ypos = 700;
+            }
+            if (xpos < 0) {
+                xpos = 700;
+            }
+
+
+        }//end of wrap
+    }//end of file
 
 //todo: make a method called bounce
 
